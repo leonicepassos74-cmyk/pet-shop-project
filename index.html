@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Shop - Inscreva-se</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-inner">
+                <img src="images/logo.svg" alt="Pet Paradise Shop Logo" class="logo">
+                <div>
+                    <h1>🐾 Bem-vindo ao Pet Paradise Shop</h1>
+                    <p>Seu destino para tudo que seu pet precisa</p>
+                </div>
+            </div>
+            <div class="accessibility-controls" aria-label="Controles de acessibilidade">
+                <button type="button" id="increaseText" aria-label="Aumentar texto">A+</button>
+                <button type="button" id="decreaseText" aria-label="Diminuir texto">A-</button>
+                <button type="button" id="toggleContrast" aria-label="Ativar alto contraste" aria-pressed="false">Contraste</button>
+                <button type="button" id="resetAccessibility" aria-label="Restaurar acessibilidade">Reset</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <img src="images/pet1.svg" alt="Imagem de pet shop" class="hero-image">
+                <div>
+                    <h2>Participe do nosso programa de assinatura</h2>
+                    <p>Receba ofertas exclusivas e surpresas mensais para seus pets!</p>
+                    <p class="responsive-note">Responsivo para desktop e dispositivos móveis — redimensione a janela para ver a adaptação.</p>
+                </div>
+            </section>
+
+            <section class="products">
+                <h3>Produtos disponíveis</h3>
+                <div class="gallery-grid">
+                    <figure>
+                        <img src="images/pet1.svg" alt="Cachorro feliz" />
+                        <figcaption>Ração Premium para Cães</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/pet2.svg" alt="Gato brincalhão" />
+                        <figcaption>Brinquedo Interativo para Gatos</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/pet3.svg" alt="Pássaro colorido" />
+                        <figcaption>Sementes Nutritivas para Aves</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="petshop-info">
+                <h3>Sobre o Pet Shop</h3>
+                <p>O Pet Paradise Shop oferece produtos, cuidados e atendimento personalizado para todos os tipos de pets.</p>
+                <p>Nossa missão é tornar a vida do seu animal de estimação mais feliz, saudável e confortável com produtos de qualidade.</p>
+            </section>
+
+            <form id="subscriptionForm" class="subscription-form">
+                <div class="form-group">
+                    <label for="name">Nome Completo *</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Digite seu nome completo"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Endereço *</label>
+                    <input
+                        type="text"
+                        id="address"
+                        name="address"
+                        placeholder="Digite seu endereço"
+                        required
+                    >
+                </div>
+
+                <fieldset class="form-group user-menu">
+                    <legend>Menu do usuário</legend>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pedido">Pedido *</label>
+                            <input
+                                type="text"
+                                id="pedido"
+                                name="pedido"
+                                placeholder="Ex: Ração Premium"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="cor">Cor</label>
+                            <select id="cor" name="cor">
+                                <option value="Natural">Natural</option>
+                                <option value="Azul">Azul</option>
+                                <option value="Rosa">Rosa</option>
+                                <option value="Verde">Verde</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tamanho">Tamanho</label>
+                            <select id="tamanho" name="tamanho">
+                                <option value="P">P</option>
+                                <option value="M">M</option>
+                                <option value="G">G</option>
+                                <option value="GG">GG</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantidade">Quantidade *</label>
+                            <input
+                                type="number"
+                                id="quantidade"
+                                name="quantidade"
+                                min="1"
+                                value="1"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="precoUnitario">Preço Unitário *</label>
+                            <input
+                                type="number"
+                                id="precoUnitario"
+                                name="precoUnitario"
+                                min="0"
+                                step="0.01"
+                                value="0.00"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="desconto">Desconto (%)</label>
+                            <input
+                                type="number"
+                                id="desconto"
+                                name="desconto"
+                                min="0"
+                                max="100"
+                                step="1"
+                                value="0"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="valorFinal">Valor Final</label>
+                            <input
+                                type="text"
+                                id="valorFinal"
+                                name="valorFinal"
+                                readonly
+                                value="R$ 0,00"
+                            >
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-group payment-method">
+                    <legend>Forma de pagamento *</legend>
+                    <label><input type="radio" name="paymentMethod" value="Parcelamento em cartão de crédito" checked> Parcelamento em cartão de crédito</label>
+                    <label><input type="radio" name="paymentMethod" value="Boleto"> Boleto</label>
+                    <label><input type="radio" name="paymentMethod" value="Pix"> Pix</label>
+                </fieldset>
+
+                <div class="payment-actions">
+                    <p class="total-to-pay">Total a pagar: <strong id="totalToPay">R$ 0,00</strong></p>
+                    <div class="payment-buttons">
+                        <button type="button" id="payNowBtn">Pague agora</button>
+                        <button type="button" id="installmentBtn">Pague R$ 250 em até 3x no cartão</button>
+                        <button type="button" id="cardNumberBtn">Número do cartão</button>
+                        <button type="button" id="pixCodeBtn">Código Pix</button>
+                    </div>
+                    <p id="bonusMessage" class="bonus-message hidden">Brinde surpresa para compras acima de R$ 250,00!</p>
+                    <div class="payment-info">
+                        <p id="cardInfo" class="payment-note hidden"></p>
+                        <p id="pixInfo" class="payment-note hidden"></p>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Assinar agora</button>
+            </form>
+
+            <div id="successMessage" class="success-message hidden">
+                <h3>✓ Inscrição realizada com sucesso!</h3>
+                <p>Obrigado por assinar, <span id="subscriberName"></span>!</p>
+                <p>Entregaremos em: <span id="subscriberAddress"></span></p>
+                <p>Pedido: <span id="subscriberPedido"></span></p>
+                <p>Cor: <span id="subscriberCor"></span> | Tamanho: <span id="subscriberTamanho"></span></p>
+                <p>Quantidade: <span id="subscriberQuantidade"></span> | Preço unitário: <span id="subscriberPrecoUnitario"></span></p>
+                <p>Desconto: <span id="subscriberDesconto"></span> | Valor final: <span id="subscriberValorFinal"></span></p>
+                <p>Forma de pagamento: <span id="subscriberPaymentMethod"></span></p>
+                <p>Ação de pagamento: <span id="subscriberPaymentAction"></span></p>
+                <p id="subscriberBonus" class="bonus-message hidden"></p>
+                <p>Confira seu e-mail para confirmação e ofertas exclusivas.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Pet Paradise Shop. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
